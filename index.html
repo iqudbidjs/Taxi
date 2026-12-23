@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#edede8">
+<meta name="theme-color" content="#eceef1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="택시 기록">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{color-scheme:light only;--page:#edede8;--o:#ff5c00;--od:#c24100;--tint:#ffeadf;--ink:#12161d;--mute:#646973;--line:#e8e8ea;--soft:#f5f5f3;--red:#b3261e;
+:root{color-scheme:light only;--page:#eceef1;--o:#3f5873;--od:#38506a;--tint:#e4eaf0;--pm:#7591ac;--ink:#12161d;--mute:#646973;--line:#e8e8ea;--soft:#f3f4f6;--red:#b3261e;
 --e:cubic-bezier(.32,.72,0,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;padding:calc(var(--st) + 10px) 10px calc(var(--sb) + 14px);overflow-x:hidden;overflow-x:clip;overflow-anchor:none;-webkit-text-size-adjust:100%}
@@ -35,10 +35,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .hdr::before,.hdr::after{content:"";position:absolute;z-index:-1;inset:-10px 0 0;background:var(--page)}.hdr::after{inset:0;background:#fff;border-radius:30px 30px 0 0}
 .hdr>b{flex:1;font-size:19px}
 .pill{min-height:44px;padding:0 20px;border-radius:22px;background:var(--o);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .25s,color .25s}
-.pill svg{width:18px;height:18px;stroke-width:2.2}.pill:active,.ava:active,.ib:active,.t:active{transform:scale(.96)}
+.pill svg{width:18px;height:18px;stroke-width:2.2}.pill:active,.ib:active,.t:active{transform:scale(.96)}
 .pill.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.ava{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid var(--o);display:grid;place-items:center;background:var(--tint);background-clip:content-box;padding:2px;color:var(--od);transition:transform .15s}
-.ava::after{content:"";position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--o);border:2px solid #fff}
 #note{margin:0 14px 8px;padding:10px 14px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--mute)}
 #note button{min-height:40px;margin-inline-end:16px;font-weight:700;color:var(--od)}
 /* 미끄러지는 주황 표시: 창은 오른쪽으로, 창 안의 흰 글자는 같은 거리만큼 왼쪽으로 옮겨 글자가 제자리에 있게 한다 */
@@ -70,7 +68,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute)}label input
 </defs></svg>
 
 <div class="app">
-<header class="hdr"><b>택시 기록</b><button class="pill" id="new">기록 <svg><use href="#i-plus"/></svg></button><button class="ava" id="ava" aria-label="출장 인원"><svg><use href="#i-ppl"/></svg></button></header>
+<header class="hdr"><b>택시 기록</b><button class="pill" id="new">기록 <svg><use href="#i-plus"/></svg></button></header>
 <div id="note" role="status" hidden><span id="noteT"></span><div><button id="noteB" hidden></button><button id="noteX" hidden>닫기</button></div></div>
 
 <style>
@@ -128,10 +126,10 @@ summary svg{width:18px;height:18px;transition:transform .42s var(--e)}details[op
 .hf{display:flex;justify-content:space-between;gap:12px;margin-top:4px}.hf p:last-child{text-align:end}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.act .pill{padding:0 8px}
 .pan{position:relative}
-.lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:14px 2px 0}.lg i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--o)}.am{background:var(--ink)!important}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:14px 2px 0}.lg i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--pm)}.am{background:var(--o)!important}
 .cols{display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
 .cols button{flex:1;height:104px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;border-radius:10px 10px 0 0;transition:background .2s}.cols [aria-pressed=true]{background:var(--tint)}
-.cols small{font-size:13px;font-weight:600}.st{width:min(20px,62%);display:flex;flex-direction:column;gap:2px;transform-origin:bottom}.st i{background:var(--o)}.st i:first-child{border-radius:5px 5px 0 0}
+.cols small{font-size:13px;font-weight:600}.st{width:min(20px,62%);display:flex;flex-direction:column;gap:2px;transform-origin:bottom}.st i{background:var(--pm)}.st i:first-child{border-radius:5px 5px 0 0}
 .xs{display:flex;font-size:13px;color:var(--mute);line-height:24px;text-align:center}.xs span{flex:1;white-space:nowrap}
 .dh{display:flex;justify-content:space-between;align-items:baseline;padding:16px 2px 8px}.dh b{font-size:17px}.dh span{font-size:14px;color:var(--mute)}
 .h{padding:12px 14px;margin-bottom:8px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -279,15 +277,23 @@ items.forEach((e,i)=>e.style.zIndex=i+2);
 const topOf=e=>(e.querySelector(':scope>.rw')||e).getBoundingClientRect().top;
 let runs=[],turn=0;
 function settle(){runs.forEach(a=>a.cancel());runs=[];app.classList.remove('mv');all('.pn.out').forEach(p=>{p.classList.remove('out');p.style.top='';p.hidden=p.id!=='v-'+view})}
-function flip(fn,kids,ms=560){
+/* 화면 밖으로 멀리 가는 덩어리는 화면 끝까지만 움직인다. 내용이 길어도 펼쳐지는 속도가 늘 같다 */
+function near(p){
+  const H=innerHeight+30,q=[...p],f=q.findIndex(y=>y>H),l=q.findLastIndex?q.findLastIndex((y,i)=>i&&y<-160):q.reduce((r,y,i)=>i&&y<-160?i:r,-1);
+  if(f>=0){const c=q[f]-H;for(let i=f;i<q.length;i++)q[i]-=c}
+  if(l>0){const c=-160-q[l];for(let i=1;i<=l;i++)q[i]+=c}
+  return q;
+}
+const SLOW='cubic-bezier(.4,0,.14,1)';
+function flip(fn,kids,ms=560,menu){
   if(still()||!app.animate){settle();fn();return}
   const a=blocks.map(topOf),k0=new Map(kids?kids().filter(([,e])=>e.offsetParent).map(([k,e])=>[k,e.getBoundingClientRect().top]):[]);
   settle();fn();
-  const d=blocks.map((e,i)=>e.hidden||a[i]===undefined?0:a[i]-topOf(e)),o={duration:ms,easing:E},kd=[];
+  const n=blocks.map(topOf),s=menu?near(a):a,z=menu?near(n):n,d=blocks.map((e,i)=>e.hidden?0:s[i]-n[i]),x=blocks.map((e,i)=>e.hidden?0:z[i]-n[i]),o={duration:ms,easing:menu?SLOW:E},kd=[];
   if(kids)for(const[k,e]of kids()){if(!e.offsetParent)continue;const y=e.getBoundingClientRect().top;if(y>innerHeight*1.5||y<-innerHeight)continue;
     const p=blocks.findIndex(b=>b.contains(e));kd.push([e,k0.has(k)?k0.get(k)-y-(d[p]||0):null])}
   const go=(e,k,q)=>runs.push(e.animate(k,{...o,...q})),T=y=>`translate3d(0,${y}px,0)`;
-  if(d.some(x=>Math.abs(x)>.5)){app.classList.add('mv');blocks.forEach((e,i)=>{if(Math.abs(d[i])>.5)go(e,[{transform:T(d[i])},{transform:T(0)}])})}
+  if(d.some((y,i)=>Math.abs(y-x[i])>.5)){app.classList.add('mv');blocks.forEach((e,i)=>{if(Math.abs(d[i])>.5||Math.abs(x[i])>.5)go(e,[{transform:T(d[i])},{transform:T(x[i])}])})}
   for(const[e,y]of kd)if(y===null)go(e,[{opacity:0,transform:T(-10)},{opacity:1,transform:T(0)}],{duration:380});else if(Math.abs(y)>.5)go(e,[{transform:T(y)},{transform:T(0)}]);
   const me=++turn;Promise.all(runs.map(x=>x.finished)).then(()=>{if(me===turn)settle()},()=>{});
 }
@@ -301,13 +307,13 @@ function expand(v){
   flip(()=>{
     const p=from&&$('v-'+view),off=p?p.getBoundingClientRect().top-topOf(from):0;
     view=v;render();
-    /* 누른 메뉴는 제자리에 두고, 내용이 화면을 넘치면 메뉴를 위로 올려 잘 보이게 한다 */
-    const h=anchor.offsetHeight,top=68+parseFloat(getComputedStyle(document.body).paddingTop)-10;
+    /* 누른 메뉴는 제자리에 두고 그 아래로 펼친다. 아래에 자리가 거의 없을 때만 조금 올린다 */
+    const h=anchor.querySelector('.rw').offsetHeight,top=68+parseFloat(getComputedStyle(document.body).paddingTop)-10;
     scrollTo(0,0);const doc=topOf(anchor)+scrollY,max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
-    scrollTo(0,Math.min(max,Math.max(0,doc-Math.max(top,Math.min(ky,to?innerHeight-h-8:ky)))));
+    scrollTo(0,Math.min(max,Math.max(0,doc-Math.max(top,Math.min(ky,to?innerHeight-h-240:ky)))));
     if(p){p.hidden=false;p.classList.add('out');p.style.top=off+from.querySelector('.rw').offsetTop+'px'}
-  });
-  if(to)move($('v-'+v).firstElementChild,[{opacity:0,transform:'translate3d(0,-22px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:520});
+  },null,650,true);
+  if(to)move($('v-'+v).firstElementChild,[{opacity:0,transform:'translate3d(0,-14px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:560,easing:SLOW});
   if(v==='his'){rise($('hn'),120);grow()}
 }
 let depth=0,skip=0;
@@ -374,7 +380,7 @@ function home(){
   for(const[k,v]of[['his',rides.length&&rides.length+'회'],['ppl',people.length&&people.length+'명']])all(`[data-n=${k}]`).forEach(e=>{e.hidden=!v;e.textContent=v||''});
 }
 $('new').onclick=()=>{if(view==='rec'&&!edit)return scrollTo({top:0,behavior:'smooth'});if(edit){const v='rec';view='his';endEdit();return expand(v)}open('rec')};
-$('ava').onclick=()=>open('ppl');
+
 
 /* ---------- 기록 ---------- */
 const isNow=()=>date===now();
@@ -526,7 +532,7 @@ function xlsx(l){
     ['_rels/.rels',`${X}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
     ['xl/workbook.xml',`${X}<workbook xmlns="${M}" xmlns:r="${O}"><sheets><sheet name="탑승 내역" sheetId="1" r:id="rId1"/><sheet name="사람별 횟수" sheetId="2" r:id="rId2"/></sheets></workbook>`],
     ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
-    ['xl/styles.xml',`${X}<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFD8C2"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left','right','top','bottom'].map(side).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">${xf(0,0,0,' wrapText="1"')+xf(0,1,2,mid)+xf(164,0,0,mid)+xf(20,0,0,mid)+xf(4,0,0,'')+xf(1,0,0,mid)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/styles.xml',`${X}<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE5EE"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left','right','top','bottom'].map(side).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">${xf(0,0,0,' wrapText="1"')+xf(0,1,2,mid)+xf(164,0,0,mid)+xf(20,0,0,mid)+xf(4,0,0,'')+xf(1,0,0,mid)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
     ['xl/worksheets/sheet1.xml',sheet([13,8,12,9,36,10,14,14,12,9,24],[T(cols),...one])],
     ['xl/worksheets/sheet2.xml',sheet([18,18,13,13],[T(['이름','소속','탑승 횟수','탑승 일수']),...two])],
   ]);
