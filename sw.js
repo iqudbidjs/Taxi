@@ -1,5 +1,5 @@
 // 한 번 연 뒤에는 인터넷 없이도 열리게 한다. 파일을 고치면 V를 올린다.
-const V='taxi-19',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const V='taxi-20',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // 새 버전은 브라우저에 남은 옛 파일이 아니라 반드시 서버에서 새로 받는다
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(async f=>{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw new Error(f);await c.put(f,r)}))).then(()=>self.skipWaiting())));
 // 옛 버전을 지우고, 옛 화면이 열려 있으면 바로 새 화면으로 바꾼다. 기록은 localStorage에 있어 그대로 남는다
