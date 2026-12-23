@@ -124,7 +124,7 @@ summary svg{width:18px;height:18px;transition:transform .25s var(--e)}details[op
 <style>
 .big{display:flex;align-items:baseline;gap:4px}.hero .big b{font-size:40px;line-height:1.1;letter-spacing:-.03em}.big span{font-size:17px;font-weight:700}
 .hf{display:flex;justify-content:space-between;gap:12px;margin-top:4px}.hf p:last-child{text-align:end}
-.act{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:10px 0}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.act .pill{padding:0 8px}
 .pan{position:relative}
 .lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:14px 2px 0}.lg i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--o)}.am{background:var(--ink)!important}
 .cols{display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
@@ -145,7 +145,7 @@ summary svg{width:18px;height:18px;transition:transform .25s var(--e)}details[op
   <div id="dBody">
     <div class="seg" id="hv" role="group" aria-label="보기"></div>
     <div class="hero" style="margin-top:10px"><div class="big"><b id="hn"></b><span>회 탑승</span></div><div class="hf"><p id="h1"></p><p id="h2"></p></div><svg><use href="#i-list"/></svg></div>
-    <div class="act"><button class="pill" id="xls">엑셀로 저장</button><button class="pill g" id="copy">복사</button></div>
+    <div class="act"><button class="pill" id="xls"><svg><use href="#i-xls"/></svg>엑셀로 저장</button><button class="pill g" id="copy"><svg><use href="#i-copy"/></svg>텍스트 복사</button></div>
     <textarea id="out" readonly hidden aria-label="복사할 기록"></textarea>
     <div class="pan" id="pan">
       <div id="p-day"><div id="dayC"><div class="lg"><span><i class="am"></i>오전</span><span><i></i>오후</span></div><div class="cols" id="cols"></div><div class="xs" id="xs"></div><p class="hint" id="pickd" aria-live="polite"></p></div><div id="hist"></div></div>
@@ -342,8 +342,8 @@ $('noteX').onclick=()=>{shut=true;try{localStorage.setItem('taxi-tip','1')}catch
 $('noteB').onclick=()=>{if(INAPP&&!KAKAO)location.href=`intent://${location.host}${location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;else if(KAKAO)location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);else if(ask){ask.prompt();ask=null}};
 
 /* ---------- 첫 화면 ---------- */
-const MENU=[['rec','taxi','탑승 기록'],['his','list','탑승 내역'],['ppl','ppl','출장 인원'],['xls','xls','엑셀로 저장'],0,['copy','copy','텍스트 복사'],['help','help','사용 안내']];
-const rows=t=>MENU.map(m=>m?`<${t} class="m" data-m="${m[0]}"><svg><use href="#i-${m[1]}"/></svg><span>${m[2]}</span><span class="n" data-n="${m[0]}" hidden></span>${['rec','his','ppl','help'].includes(m[0])?'<svg><use href="#i-go"/></svg>':''}</${t}>`:'<hr>').join('');
+const MENU=[['rec','taxi','탑승 기록'],['his','list','탑승 내역'],['ppl','ppl','출장 인원'],0,['help','help','사용 안내']];
+const rows=t=>MENU.map(m=>m?`<${t} class="m" data-m="${m[0]}"><svg><use href="#i-${m[1]}"/></svg><span>${m[2]}</span><span class="n" data-n="${m[0]}" hidden></span><svg><use href="#i-go"/></svg></${t}>`:'<hr>').join('');
 $('menu').innerHTML=rows('button')+`<div class="hi" aria-hidden="true">${rows('div')}</div>`;
 let hi=-1;
 function hl(i){
@@ -356,8 +356,7 @@ $('menu').addEventListener('pointerdown',e=>{const i=mi(e);if(i>=0)hl(i)});
 $('menu').addEventListener('pointercancel',()=>hl(-1));
 $('menu').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const i=mi(e);if(i>=0&&i!==hi)hl(i)}});
 $('menu').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!done)hl(-1)});
-$('menu').onclick=e=>{const i=mi(e);if(i<0)return;hl(i);const m=e.target.closest('button').dataset.m;
-  if(m==='xls'||m==='copy'){(m==='xls'?saveXls:copyText)();setTimeout(()=>hl(-1),500)}else open(m)};
+$('menu').onclick=e=>{const i=mi(e);if(i<0)return;hl(i);open(e.target.closest('button').dataset.m)};
 function home(){
   const t=ofDay(now()),n=new Set(t.flatMap(r=>r.ids)).size;
   $('hd').textContent=dl(now());
@@ -479,7 +478,7 @@ async function copyText(){
   const l=rides;if(!l.length)return toast('복사할 기록이 없습니다.');let d='',s='[택시 동승자 기록]';
   l.forEach(r=>{if(r.date!==d)s+=`\n\n${dl(d=r.date)}`;s+=`\n${[apOf(r),r.kind].filter(Boolean).join(' ')} ${r.names.join(', ')||'동승자 없음'} (${r.names.length}명)`+[route(r),fare(r),r.memo].filter(Boolean).map(x=>' / '+x).join('')});
   try{await navigator.clipboard.writeText(s);toast('복사했습니다. 카톡이나 메일에 붙여넣으세요.')}
-  catch{if(view!=='his')open('his');$('out').hidden=false;$('out').value=s;$('out').focus();$('out').select();toast('선택된 글을 길게 눌러 복사하세요.')}
+  catch{$('out').hidden=false;$('out').value=s;$('out').focus();$('out').select();toast('선택된 글을 길게 눌러 복사하세요.')}
 }
 $('copy').onclick=copyText;
 const cols=['날짜','요일','오전/오후','구분','동승자','인원수','출발','도착','요금','통화','메모'];
