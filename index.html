@@ -117,7 +117,7 @@ summary em{font-style:normal;font-weight:400}summary svg{width:18px;height:18px;
     <div class="dt"><button class="ib" id="prev" aria-label="이전 날"><svg><use href="#i-back"/></svg></button><div class="pick"><span id="dlabel"></span><input type="date" id="date" aria-label="날짜 선택"></div><button class="ib" id="next" aria-label="다음 날"><svg><use href="#i-go"/></svg></button></div>
     <button id="today" hidden>오늘로 돌아가기</button>
     <div class="two"><div class="seg" id="ap" role="group" aria-label="오전 오후"></div><div class="seg" id="kind" role="group" aria-label="출근 퇴근 (선택)"></div></div>
-    <div class="lb"><h2 id="who">동승자</h2><div><button id="same"></button><button id="all">전원</button></div></div>
+    <div class="lb"><h2 id="who">인원</h2><div><button id="same"></button><button id="all">전원</button></div></div>
     <div id="tiles"></div>
     <div class="lb"><h2 id="h-from">출발</h2></div><div class="seg" id="pl-from" role="group" aria-label="출발 지점"></div><div class="pi" id="pi-from" hidden><input id="f-from" placeholder="출발 지점 직접 입력" aria-label="출발 지점 직접 입력" autocomplete="off"></div>
     <div class="lb"><h2 id="h-to">도착</h2></div><div class="seg" id="pl-to" role="group" aria-label="도착 지점"></div><div class="pi" id="pi-to" hidden><input id="f-to" placeholder="도착 지점 직접 입력" aria-label="도착 지점 직접 입력" autocomplete="off"></div>
@@ -166,7 +166,7 @@ summary em{font-style:normal;font-weight:400}summary svg{width:18px;height:18px;
 .p{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}.p>div:nth-child(2){flex:1;line-height:1.25}.p b{display:block}.p small{font-size:13px;color:var(--mute)}
 .p .s{padding-inline:14px}.p.ed{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #one,#many{padding-top:10px}#one .pill,#many .pill{width:100%;margin-top:10px;min-height:52px;border-radius:26px}#add{min-height:108px;display:block;resize:none}
-.ways{margin:10px 0 4px;font-size:15px}.ways dt{font-weight:700;margin-top:10px}.ways dd{margin:2px 0 0;color:var(--mute)}
+.ways{margin:10px 0 4px;font-size:15px}.ways dt{font-weight:700;margin-top:10px}.ways dd{margin:3px 0 0}.ways .nt{font-size:14px;color:var(--mute)}
 .g2{padding:12px 4px;border-bottom:1px solid var(--line)}.g2 b{display:block;margin-bottom:2px}.g2 p{font-size:15px;color:var(--mute)}
 </style>
 <div class="it" id="it-ppl"><div class="rw"><button class="m" data-m="ppl" aria-expanded="false" aria-controls="v-ppl"><span class="l"><svg><use href="#i-ppl"/></svg><span data-t="ppl">출장 인원</span><span class="n" data-n="ppl" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span><span class="l on" aria-hidden="true"><svg><use href="#i-ppl"/></svg><span data-t="ppl">출장 인원</span><span class="n" data-n="ppl" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span></button></div>
@@ -182,14 +182,14 @@ summary em{font-style:normal;font-weight:400}summary svg{width:18px;height:18px;
 
 <div class="it" id="it-help"><div class="hr"></div><div class="rw"><button class="m" data-m="help" aria-expanded="false" aria-controls="v-help"><span class="l"><svg><use href="#i-help"/></svg><span data-t="help">사용 안내</span><span class="n" data-n="help" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span><span class="l on" aria-hidden="true"><svg><use href="#i-help"/></svg><span data-t="help">사용 안내</span><span class="n" data-n="help" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span></button></div>
 <div class="pn" id="v-help" hidden><div class="in">
-  <div class="g2"><b>기록하기</b><p>탑승 기록을 누르고 동승자와 지점을 고른 뒤 등록합니다. 출근이나 퇴근을 누르면 구간이 자동으로 채워집니다.</p></div>
-  <div class="g2"><b>홈 화면에 추가</b><p>쓰는 브라우저에 맞게 한 가지만 따라 하세요. 추가한 뒤에는 늘 그 아이콘으로 엽니다. 브라우저마다 기록이 따로 저장됩니다.</p>
-    <dl class="ways"><dt>아이폰 (사파리)</dt><dd>공유 버튼(네모에 위쪽 화살표) → 홈 화면에 추가 → 추가. 공유 버튼이 안 보이면 ⋯를 먼저 누르세요.</dd>
-    <dt>갤럭시 (삼성 브라우저)</dt><dd>오른쪽 아래 메뉴(≡) → 현재 페이지 추가 → 홈 화면 → 추가.</dd>
-    <dt>네이버 (네이버, 웨일)</dt><dd>웨일은 메뉴 → 홈 화면에 추가. 네이버 앱은 기록이 사라질 수 있으니, 메뉴에서 다른 브라우저로 열기를 누른 뒤 사파리나 삼성 브라우저에서 추가하세요.</dd>
-    <dt>구글 (크롬)</dt><dd>갤럭시는 오른쪽 위 메뉴(⋮) → 홈 화면에 추가. 아이폰은 주소창의 공유 버튼 → 홈 화면에 추가.</dd></dl></div>
+  <div class="g2"><b>기록하기</b><p>탑승 기록을 누르고 인원과 지점을 고른 뒤 등록합니다. 출근이나 퇴근을 누르면 구간이 자동으로 채워집니다.</p></div>
+  <div class="g2"><b>홈 화면에 추가</b><p>기록을 시작하기 전에, 쓰는 브라우저에 맞는 방법 하나로 추가하고 그 뒤로는 늘 그 아이콘으로 여세요. 브라우저마다 기록이 따로 저장되고 서로 옮겨지지 않습니다.</p>
+    <dl class="ways"><dt>아이폰 (사파리)</dt><dd>⋯ → 공유 → 홈 화면에 추가 → 웹 앱으로 열기 켜기 → 추가</dd><dd class="nt">공유 버튼(네모에 위쪽 화살표)이 바로 보이면 그것부터 누르세요. 홈 화면에 추가가 안 보이면 목록을 내리거나 더 보기를 누르세요. 웹 앱으로 열기는 iOS 26부터 나옵니다.</dd>
+    <dt>갤럭시 (삼성 브라우저)</dt><dd>오른쪽 아래 ≡ → 현재 페이지 추가 → 홈 화면 → 추가</dd>
+    <dt>네이버 (네이버, 웨일)</dt><dd>네이버 앱: 메뉴(⋯) → 다른 브라우저로 열기</dd><dd class="nt">네이버 앱에는 홈 화면에 추가하는 기능이 없습니다. 사파리나 삼성 브라우저로 연 다음 위의 방법대로 추가하세요.</dd><dd>웨일: 메뉴 → 홈 화면에 추가</dd><dd class="nt">메뉴에 없으면 사파리, 삼성 브라우저, 크롬 중 하나를 쓰세요.</dd>
+    <dt>구글 (크롬)</dt><dd>갤럭시: 오른쪽 위 ⋮ → 설치 및 바로가기 만들기 → 설치</dd><dd class="nt">크롬 버전에 따라 홈 화면에 추가라고 나오기도 합니다.</dd><dd>아이폰: 공유 버튼 → 더 보기 → 홈 화면에 추가 → 추가</dd></dl></div>
   <div class="g2"><b>저장되는 곳</b><p>명단과 기록은 이 휴대폰에만 저장되고 어디로도 전송되지 않습니다. 다른 사람은 볼 수 없습니다.</p></div>
-  <div class="g2" style="border:0"><b>기록 지키기</b><p>홈 화면 아이콘이나 브라우저 데이터를 지우면 기록도 사라집니다. 출장 중에도 가끔 엑셀로 저장해 두세요.</p><p style="margin-top:12px;font-size:13px">버전 20</p></div>
+  <div class="g2" style="border:0"><b>기록 지키기</b><p>홈 화면 아이콘이나 브라우저 데이터를 지우면 기록도 사라집니다. 출장 중에도 가끔 엑셀로 저장해 두세요.</p><p style="margin-top:12px;font-size:13px">버전 21</p></div>
 </div></div></div>
 <div class="foot" id="foot"><b></b></div>
 </div>
@@ -369,7 +369,7 @@ let pre=0;
 /* 안내: 카톡·위챗 안에서 열었거나 아직 홈 화면에 추가하지 않은 경우 */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),KAKAO=/KAKAOTALK/i.test(UA),INAPP=KAKAO||/MicroMessenger|NAVER\(inapp|Line\/|Instagram|FBAN|FBAV/i.test(UA);
 const APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,PHONE=IOS||/Android/.test(UA);
-const HOW=IOS?'사파리의 공유 버튼에서 홈 화면에 추가를 누르고, 그 아이콘으로 여세요. 사파리에 넣은 기록은 아이콘으로 옮겨지지 않습니다.':/SamsungBrowser/i.test(UA)?'오른쪽 아래 메뉴(≡)에서 현재 페이지 추가, 홈 화면을 차례로 누르세요.':/Whale\//i.test(UA)?'웨일 메뉴에서 홈 화면에 추가를 찾아 누르세요.':'브라우저 메뉴(⋮)에서 홈 화면에 추가를 누르세요.';
+const HOW=IOS?'공유 버튼(안 보이면 ⋯ 안에 있습니다)에서 홈 화면에 추가를 누르고, 그 아이콘으로 여세요. 여기에 넣은 기록은 아이콘으로 옮겨지지 않습니다.':/SamsungBrowser/i.test(UA)?'오른쪽 아래 메뉴(≡)에서 현재 페이지 추가, 홈 화면을 차례로 누르세요.':/Whale\//i.test(UA)?'웨일 메뉴에서 홈 화면에 추가를 찾아 누르세요.':'브라우저 메뉴(⋮)에서 설치 및 바로가기 만들기나 홈 화면에 추가를 누르세요.';
 let shut=false;try{shut=!!localStorage.getItem('taxi-tip')}catch{}
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;render()});addEventListener('appinstalled',()=>{ask=null;render()});
 function tip(){
@@ -397,7 +397,7 @@ function home(){
 const isNow=()=>date===now();
 const hm=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
 const apD=()=>D.ap||(isNow()&&!edit?half(hm()):'');
-function missing(){const m=[];if(!Object.keys(D.riders).length)m.push('동승자');if(!edit){if(!D.from.trim()&&!D.oth.from)m.push('출발');if(!D.to.trim()&&!D.oth.to)m.push('도착')}return m}
+function missing(){const m=[];if(!Object.keys(D.riders).length)m.push('인원');if(!edit){if(!D.from.trim()&&!D.oth.from)m.push('출발');if(!D.to.trim()&&!D.oth.to)m.push('도착')}return m}
 /* 오전/오후는 비워 두어도 등록된다. '기타'만 고르고 글자를 안 쓰면 '기타'로 적는다 */
 const spot=f=>D[f].trim()||(D.oth[f]?'기타':'');
 const FS=['from','to','fare','cur','memo'];
@@ -407,7 +407,7 @@ function rec(){
   $('dlabel').textContent=dl(date);if(document.activeElement!==$('date'))$('date').value=date;$('date').max=now();
   $('next').disabled=date>=now();$('today').hidden=isNow()||!!edit;
   const ids=Object.keys(D.riders);
-  $('who').textContent='동승자'+(ids.length?` ${ids.length}명`:'');
+  $('who').textContent='인원'+(ids.length?` ${ids.length}명`:'');
   const list=[...people,...ids.filter(i=>!P[i]).map(i=>({id:i,name:D.riders[i],dept:'명단에서 삭제됨'}))];
   const cnt={};ofDay(date).forEach(r=>r.ids.forEach(i=>cnt[i]=(cnt[i]||0)+1));
   const g=$('tiles'),k=list.map(p=>p.id).join();
@@ -459,10 +459,10 @@ $('reg').onclick=()=>{
   const m=missing();
   /* 빠진 것이 있으면 그 칸으로 데려가고 무엇을 골라야 하는지 말해 준다 */
   if(m.length){
-    const e=$({동승자:'who',출발:'h-from',도착:'h-to'}[m[0]]).parentNode,y=e.getBoundingClientRect().top-150;
+    const e=$({인원:'who',출발:'h-from',도착:'h-to'}[m[0]]).parentNode,y=e.getBoundingClientRect().top-150;
     if(y<0||y>innerHeight-330)scrollTo({top:scrollY+y,behavior:still()?'auto':'smooth'});
     move(e.nextElementSibling,[{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(6px)'},{transform:'translateX(-3px)'},{transform:'translateX(0)'}],{duration:420,delay:260});
-    return toast(m.join(', ')+(m[m.length-1]==='동승자'?'를':'을')+' 선택해 주세요.');
+    return toast(m.join(', ')+'을 선택해 주세요.');
   }
   const x={date,ap:apD(),kind:D.kind,riders:{...D.riders}};
   for(const f of['fare','cur','memo'])x[f]=String(D[f]??'').trim();x.from=spot('from');x.to=spot('to');x.cur=x.cur.toUpperCase();
