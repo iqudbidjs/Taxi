@@ -33,7 +33,15 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .hdr{position:sticky;top:var(--st);z-index:30;display:flex;align-items:center;gap:12px;height:68px;padding:12px 16px 10px 22px}
 #hn{display:inline-block}
 .hdr::before,.hdr::after{content:"";position:absolute;z-index:-1;inset:-10px 0 0;background:var(--page)}.hdr::after{inset:0;background:#fff;border-radius:30px 30px 0 0}
-.hdr>b{flex:1;font-size:19px}
+.hdr>b{font-size:19px;white-space:nowrap}
+/* 달리는 택시: 차체는 들썩이고, 바퀴는 돌고, 바람과 길은 뒤로 흐른다. 모두 위치·회전만 바꾼다 */
+.run{position:relative;flex:none;width:74px;height:38px;overflow:hidden}.run i,.run .wh,.car{position:absolute;will-change:transform}
+.car{left:20px;top:4px;width:50px;height:28px;animation:bob .5s ease-in-out infinite alternate}.car svg{display:block;width:50px;height:28px}
+.run .wh{left:27px;top:22px;width:12px;height:12px;animation:spin .7s linear infinite}.run .wh.b{left:51px}
+.run i{height:2px;border-radius:1px;background:#a9b9c8}.w1{left:4px;top:11px;width:14px;animation:wind .9s linear infinite}.w2{left:0;top:18px;width:18px;animation:wind .9s .3s linear infinite backwards}.w3{left:6px;top:25px;width:11px;animation:wind .9s .6s linear infinite backwards}
+.run .rd{left:0;top:35px;width:110px;border-radius:0;background:repeating-linear-gradient(90deg,#c3ced9 0 10px,#0000 10px 18px);animation:road .45s linear infinite}
+@keyframes bob{from{transform:translate3d(0,.6px,0) rotate(-.6deg)}to{transform:translate3d(0,-1px,0) rotate(.5deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wind{0%{opacity:0;transform:translate3d(12px,0,0)}35%{opacity:1}100%{opacity:0;transform:translate3d(-16px,0,0)}}@keyframes road{to{transform:translate3d(-18px,0,0)}}
 .pill{min-height:44px;padding:0 20px;border-radius:22px;background:var(--o);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .25s,color .25s}
 .pill svg{width:18px;height:18px;stroke-width:2.2}.pill:active,.ib:active,.t:active{transform:scale(.96)}
 .pill.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -60,7 +68,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute)}label input
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="i-taxi" viewBox="0 0 24 24"><path d="M10 5V3.500h4V5M5.500 11l1.700-4.600A2 2 0 0 1 9.100 5h5.800a2 2 0 0 1 1.900 1.400L18.500 11M4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1zM5.500 17v2M18.500 17v2M6.500 14h1.500M16 14h1.500"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></symbol><symbol id="i-ppl" viewBox="0 0 24 24"><circle cx="9.500" cy="8" r="3.500"/><path d="M3 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.700.9 2.700 2.800 2.700 5.400"/></symbol>
 <symbol id="i-xls" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 5.500a1.500 1.500 0 0 0-1.500-1H6A1.500 1.500 0 0 0 4.500 6v8a1.500 1.500 0 0 0 1 1.500"/></symbol>
@@ -68,7 +76,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute)}label input
 </defs></svg>
 
 <div class="app">
-<header class="hdr"><b>택시 기록</b><button class="pill" id="new">기록 <svg><use href="#i-plus"/></svg></button></header>
+<header class="hdr"><b>동승자 탑승 기록</b><span class="run" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><span class="car"><svg viewBox="0 0 50 28"><g stroke="none"><rect x="20" y="0" width="10" height="5" rx="1.500" fill="#d9a441"/><path d="M11 13.500 15.500 6.300A4 4 0 0 1 19 4.300h12.500a4 4 0 0 1 3.100 1.500l6 7.700z" fill="#3f5873"/><path d="M14.800 12.500 18 7.500a1.500 1.500 0 0 1 1.300-.7h4.700v5.700zM26 6.800h5.200a1.500 1.500 0 0 1 1.200.6l4 5.100H26z" fill="#dfe7ee"/><path d="M5 12.500h36.500a6.500 6.500 0 0 1 6.500 6.500v2.500a2 2 0 0 1-2 2H5a2.500 2.500 0 0 1-2.500-2.500V15A2.500 2.500 0 0 1 5 12.500z" fill="#3f5873"/><path d="M18 16h3v2h-3zM24 16h3v2h-3zM30 16h3v2h-3zM21 18h3v2h-3zM27 18h3v2h-3z" fill="#fff"/><rect x="44.500" y="15.500" width="3.500" height="3" rx="1.500" fill="#f3d79b"/><rect x="2.500" y="15.500" width="2.500" height="3" rx="1" fill="#c9675f"/></g></svg></span><svg class="wh" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.4" fill="#1d2733" stroke="none"/><circle cx="6" cy="6" r="2.700" fill="#dfe7ee" stroke="none"/><path d="M6 3.300v5.400M3.300 6h5.400" stroke="#1d2733" stroke-width="1"/></svg><svg class="wh b" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.4" fill="#1d2733" stroke="none"/><circle cx="6" cy="6" r="2.700" fill="#dfe7ee" stroke="none"/><path d="M6 3.300v5.400M3.300 6h5.400" stroke="#1d2733" stroke-width="1"/></svg><i class="rd"></i></span></header>
 <div id="note" role="status" hidden><span id="noteT"></span><div><button id="noteB" hidden></button><button id="noteX" hidden>닫기</button></div></div>
 
 <style>
@@ -96,8 +104,8 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute)}label input
 .t[aria-pressed=true]{color:#fff}.t[aria-pressed=true]::before{opacity:1}.t[aria-pressed=true] small{color:#fff}.t[aria-pressed=true] .fc{background:#fff}
 .pi input{margin-top:8px}
 details{margin-top:10px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;color:var(--mute);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary svg{width:18px;height:18px;transition:transform .42s var(--e)}details[open] summary svg{transform:rotate(180deg)}
-.bar{position:sticky;bottom:0;margin:6px -14px -14px;padding:10px 14px calc(10px + var(--sb)*.4);background:linear-gradient(#fff0,#fff 14px);z-index:3}
+summary em{font-style:normal;font-weight:400}summary svg{width:18px;height:18px;transition:transform .42s var(--e)}details[open] summary svg{transform:rotate(180deg)}
+.bar{padding:10px 0 6px}
 #reg{width:100%;min-height:56px;border-radius:28px;font-size:17px}#reg.no{background:var(--soft);color:var(--mute);font-weight:600}
 #del{min-height:44px;width:100%;font-size:15px;font-weight:600;color:var(--red)}
 .empty{padding:34px 12px;text-align:center}.empty b{font-size:19px}.empty p{margin:6px 0 18px;color:var(--mute)}
@@ -113,7 +121,7 @@ summary svg{width:18px;height:18px;transition:transform .42s var(--e)}details[op
     <div id="tiles"></div>
     <div class="lb"><h2>출발</h2></div><div class="seg" id="pl-from" role="group" aria-label="출발 지점"></div><div class="pi" id="pi-from" hidden><input id="f-from" placeholder="출발 지점 직접 입력" aria-label="출발 지점 직접 입력" autocomplete="off"></div>
     <div class="lb"><h2>도착</h2></div><div class="seg" id="pl-to" role="group" aria-label="도착 지점"></div><div class="pi" id="pi-to" hidden><input id="f-to" placeholder="도착 지점 직접 입력" aria-label="도착 지점 직접 입력" autocomplete="off"></div>
-    <details id="more"><summary>요금, 메모 추가<svg><use href="#i-dn"/></svg></summary>
+    <details id="more"><summary><span>요금, 메모 추가 <em>(선택)</em></span><svg><use href="#i-dn"/></svg></summary>
       <div class="two"><label>요금<input id="f-fare" inputmode="decimal" placeholder="25.50" autocomplete="off"></label><label>통화<input id="f-cur" placeholder="CNY" autocapitalize="characters" autocomplete="off"></label></div>
       <label style="margin:10px 0 6px">메모<input id="f-memo" autocomplete="off"></label></details>
     <button id="del" hidden>이 기록 삭제</button>
@@ -158,6 +166,7 @@ summary svg{width:18px;height:18px;transition:transform .42s var(--e)}details[op
 .p{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}.p>div:nth-child(2){flex:1;line-height:1.25}.p b{display:block}.p small{font-size:13px;color:var(--mute)}
 .p .s{padding-inline:14px}.p.ed{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #one,#many{padding-top:10px}#one .pill,#many .pill{width:100%;margin-top:10px;min-height:52px;border-radius:26px}#add{min-height:108px;display:block;resize:none}
+.ways{margin:10px 0 4px;font-size:15px}.ways dt{font-weight:700;margin-top:10px}.ways dd{margin:2px 0 0;color:var(--mute)}
 .g2{padding:12px 4px;border-bottom:1px solid var(--line)}.g2 b{display:block;margin-bottom:2px}.g2 p{font-size:15px;color:var(--mute)}
 </style>
 <div class="it" id="it-ppl"><div class="rw"><button class="m" data-m="ppl" aria-expanded="false" aria-controls="v-ppl"><span class="l"><svg><use href="#i-ppl"/></svg><span data-t="ppl">출장 인원</span><span class="n" data-n="ppl" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span><span class="l on" aria-hidden="true"><svg><use href="#i-ppl"/></svg><span data-t="ppl">출장 인원</span><span class="n" data-n="ppl" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span></button></div>
@@ -173,10 +182,14 @@ summary svg{width:18px;height:18px;transition:transform .42s var(--e)}details[op
 
 <div class="it" id="it-help"><div class="hr"></div><div class="rw"><button class="m" data-m="help" aria-expanded="false" aria-controls="v-help"><span class="l"><svg><use href="#i-help"/></svg><span data-t="help">사용 안내</span><span class="n" data-n="help" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span><span class="l on" aria-hidden="true"><svg><use href="#i-help"/></svg><span data-t="help">사용 안내</span><span class="n" data-n="help" hidden></span><svg class="ch"><use href="#i-dn"/></svg></span></button></div>
 <div class="pn" id="v-help" hidden><div class="in">
-  <div class="g2"><b>기록하기</b><p>기록 +를 누르고 동승자와 지점을 고른 뒤 등록합니다. 출근이나 퇴근을 누르면 구간이 자동으로 채워집니다.</p></div>
-  <div class="g2"><b>홈 화면에 추가</b><p id="hw"></p></div>
+  <div class="g2"><b>기록하기</b><p>탑승 기록을 누르고 동승자와 지점을 고른 뒤 등록합니다. 출근이나 퇴근을 누르면 구간이 자동으로 채워집니다.</p></div>
+  <div class="g2"><b>홈 화면에 추가</b><p>쓰는 브라우저에 맞게 한 가지만 따라 하세요. 추가한 뒤에는 늘 그 아이콘으로 엽니다. 브라우저마다 기록이 따로 저장됩니다.</p>
+    <dl class="ways"><dt>아이폰 (사파리)</dt><dd>공유 버튼(네모에 위쪽 화살표) → 홈 화면에 추가 → 추가. 공유 버튼이 안 보이면 ⋯를 먼저 누르세요.</dd>
+    <dt>갤럭시 (삼성 브라우저)</dt><dd>오른쪽 아래 메뉴(≡) → 현재 페이지 추가 → 홈 화면 → 추가.</dd>
+    <dt>네이버 (네이버, 웨일)</dt><dd>웨일은 메뉴 → 홈 화면에 추가. 네이버 앱은 기록이 사라질 수 있으니, 메뉴에서 다른 브라우저로 열기를 누른 뒤 사파리나 삼성 브라우저에서 추가하세요.</dd>
+    <dt>구글 (크롬)</dt><dd>갤럭시는 오른쪽 위 메뉴(⋮) → 홈 화면에 추가. 아이폰은 주소창의 공유 버튼 → 홈 화면에 추가.</dd></dl></div>
   <div class="g2"><b>저장되는 곳</b><p>명단과 기록은 이 휴대폰에만 저장되고 어디로도 전송되지 않습니다. 다른 사람은 볼 수 없습니다.</p></div>
-  <div class="g2" style="border:0"><b>기록 지키기</b><p>홈 화면 아이콘이나 브라우저 데이터를 지우면 기록도 사라집니다. 출장 중에도 가끔 엑셀로 저장해 두세요.</p><p style="margin-top:12px;font-size:13px">버전 18</p></div>
+  <div class="g2" style="border:0"><b>기록 지키기</b><p>홈 화면 아이콘이나 브라우저 데이터를 지우면 기록도 사라집니다. 출장 중에도 가끔 엑셀로 저장해 두세요.</p><p style="margin-top:12px;font-size:13px">버전 19</p></div>
 </div></div></div>
 <div class="foot" id="foot"><b></b></div>
 </div>
@@ -357,7 +370,6 @@ let pre=0;
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),KAKAO=/KAKAOTALK/i.test(UA),INAPP=KAKAO||/MicroMessenger|NAVER\(inapp|Line\/|Instagram|FBAN|FBAV/i.test(UA);
 const APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,PHONE=IOS||/Android/.test(UA);
 const HOW=IOS?'사파리의 공유 버튼에서 홈 화면에 추가를 누르고, 그 아이콘으로 여세요. 사파리에 넣은 기록은 아이콘으로 옮겨지지 않습니다.':/SamsungBrowser/i.test(UA)?'오른쪽 아래 메뉴(≡)에서 현재 페이지 추가, 홈 화면을 차례로 누르세요.':/Whale\//i.test(UA)?'웨일 메뉴에서 홈 화면에 추가를 찾아 누르세요.':'브라우저 메뉴(⋮)에서 홈 화면에 추가를 누르세요.';
-$('hw').textContent=HOW;
 let shut=false;try{shut=!!localStorage.getItem('taxi-tip')}catch{}
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;render()});addEventListener('appinstalled',()=>{ask=null;render()});
 function tip(){
@@ -379,7 +391,6 @@ function home(){
   $('hs').textContent=!people.length?'출장 인원을 먼저 등록하세요':t.length?`오늘 ${t.length}회 탑승, ${n}명과 함께`:'오늘은 아직 기록이 없습니다';
   for(const[k,v]of[['his',rides.length&&rides.length+'회'],['ppl',people.length&&people.length+'명']])all(`[data-n=${k}]`).forEach(e=>{e.hidden=!v;e.textContent=v||''});
 }
-$('new').onclick=()=>{if(view==='rec'&&!edit)return scrollTo({top:0,behavior:'smooth'});if(edit){const v='rec';view='his';endEdit();return expand(v)}open('rec')};
 
 
 /* ---------- 기록 ---------- */
@@ -409,7 +420,15 @@ function rec(){
   for(const f of FS){const e=$('f-'+f);if(document.activeElement!==e&&e.value!==D[f])e.value=D[f]}
 }
 function prevRide(){return rides.filter(r=>r.date<=date&&r.ids.some(k=>P[k])).pop()}
-const upd=()=>{said='';keepD();flip(render,recKids,460)};
+/* 다 골랐는데 등록 버튼이 화면 아래에 가려 있으면, 보이는 곳까지 내려 준다 */
+let full=false;
+function reach(){
+  const ok=!missing().length;if(document.activeElement?.matches?.('input'))return;
+  if(ok&&!full&&view==='rec'){const y=$('reg').getBoundingClientRect().bottom-(innerHeight-90);if(y>0)scrollTo({top:scrollY+y,behavior:still()?'auto':'smooth'})}
+  full=ok;
+}
+const upd=()=>{said='';keepD();flip(render,recKids,460);reach()};
+for(const f of['from','to'])$('f-'+f).addEventListener('blur',()=>setTimeout(reach,250));
 $('more').firstElementChild.onclick=e=>{e.preventDefault();flip(()=>{$('more').open=!$('more').open},recKids,460);if($('more').open)all('label',$('more')).forEach(l=>move(l,[{opacity:0,transform:'translate3d(0,-12px,0)'},{opacity:1,transform:'none'}],{duration:420}))};
 $('tiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.p;if(i in D.riders)delete D.riders[i];else D.riders[i]=P[i]?.name||b.querySelector('b').textContent;upd()};
 const board=l=>{l.forEach(i=>D.riders[i]=P[i].name);upd()};
